@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>París en familia</title>
+<meta name="claude:search" content="Curso y guía de bolsillo de francés para un viaje familiar a París. Se oyen frases grabadas, lecciones para audífonos y conversaciones; se graba la propia voz, se hacen exámenes, se escucha el plan de cada día y hay ficha familiar y emergencias. Parece una placa azul de calle parisina. Phrasebook, audiocurso, frases de viaje, francés sin conexión.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173f9c"><meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="París">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1430);--ink:light-dark(#111a33,#f1f4ff);--soft:light-dark(#e9effc,#182449);--mut:light-dark(#4c5876,#b3bfe0);--line:light-dark(#cbd6ef,#2f3f70);--blue:#173f9c;--link:light-dark(#173f9c,#a9c1ff);--ok:light-dark(#d3eee0,#124534);--no:light-dark(#fbdcdf,#5a1822);--red:#c8202f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Avenir Next","Segoe UI",Roboto,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+button,input,textarea{font:inherit;color:inherit}
+button,.btn{min-height:44px;border:0;border-radius:8px;padding:9px 16px;background:var(--blue);color:#fff;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.alt{background:var(--soft);color:var(--ink)}:focus-visible{outline:3px solid #ff8a5c;outline-offset:2px}
+main{max-width:760px;margin:auto;padding:16px}h2{font-size:24px;line-height:1.15;margin:24px 0 10px}p{margin:8px 0}
+input,textarea{width:100%;min-height:46px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:9px 12px;font-size:16px}
+label{display:block;margin:12px 0;font-weight:600}label input{margin-top:4px;font-weight:400}
+.mut{color:var(--mut);font-size:14px}.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--blue);color:#fff;padding:calc(16px + env(safe-area-inset-top,0px)) 16px 18px}
+.plate{max-width:728px;margin:auto;border:5px solid #2f9a72;outline:2px solid #fff;border-radius:6px;padding:14px;text-align:center;background:#1b49b4}
+.plate h1{font-size:clamp(32px,9vw,46px);line-height:1.05;margin:0 0 6px}.plate p{margin:0}.plate button{background:#fff;color:#173f9c;margin-top:10px}
+</style>
+<header><div class="plate"><h1 id="where">París en familia</h1><p id="off" role="status">Preparando los audios…</p><button id="retry" hidden>Descargar audios</button><button id="back" hidden>Todos los temas</button></div></header>
+<main>
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:14px 0}.grid button{background:var(--soft);color:var(--ink);min-height:62px;flex-direction:column;align-items:flex-start;text-align:left;line-height:1.2}.grid small{font-weight:400;color:var(--mut);font-size:14px}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:6px;margin:10px 0}.tabs button{background:var(--soft);color:var(--ink);padding:8px 4px;font-size:15px}.tabs [aria-pressed=true]{background:var(--blue);color:#fff}
+.ph{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;border-bottom:1px solid var(--line);align-items:center}
+.ph .t{all:unset;box-sizing:border-box;cursor:pointer;padding:13px 0;display:block}.ph .t:focus-visible{outline:3px solid #ff8a5c}
+.ph b{display:block;font-size:19px;line-height:1.25}.ph i{display:block;font-style:normal;color:var(--link)}.ph span{color:var(--mut)}
+.say{background:var(--soft);color:var(--ink);padding:9px 12px}.say.on{background:var(--blue);color:#fff}
+.d{max-width:90%;margin:10px 0;border-radius:12px;padding:4px 14px;background:var(--soft)}.d.t{margin-left:auto;background:var(--ok)}.d .ph{border:0}.d .say:not(.on){background:var(--bg)}
+</style>
+<section id="v-frases"><label for="q">Buscar en todas las frases</label><input id="q" type="search" placeholder="baño, cuenta, wifi…"><div id="res"></div><div id="home" class="grid"></div><div id="place"><p id="nota"></p><div class="tabs" id="tabs"></div><div id="list"></div></div></section>
+<style>
+#pl{background:var(--soft);border-radius:12px;padding:18px 16px;margin:14px 0}#pf{font-size:clamp(26px,7.5vw,38px);font-weight:700;line-height:1.15;min-height:2.3em;margin:4px 0}#ps{color:var(--link);font-size:18px}#pe{min-height:1.5em}
+#pl input{padding:0;min-height:30px;accent-color:var(--blue)}.ctl{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:8px}.ctl .alt,#pl .row .alt{background:var(--bg)}#pl [aria-pressed=true]{background:var(--blue);color:#fff}
+.les button{width:100%;justify-content:space-between;background:none;color:var(--ink);border-bottom:1px solid var(--line);border-radius:0;padding:12px 4px;text-align:left}.les [aria-current=true]{background:var(--soft)}.les span{font-weight:400;color:var(--mut)}
+</style>
+<section id="v-audio" hidden><h2>Lecciones para audífonos</h2><p>Oyes el español, dices la frase en la pausa y luego la oyes dos veces en francés. No necesitas mirar la pantalla.</p>
+<div id="pl"><b id="pn">Lo básico</b><p id="pf" lang="fr"></p><p id="ps"></p><p id="pe"></p><input id="pr" type="range" min="0" max="1000" value="0" aria-label="Avance de la lección"><p class="mut" id="pt">0:00</p><div class="ctl"><button class="alt" id="prev">Anterior</button><button id="play">Reproducir</button><button class="alt" id="next">Siguiente</button></div><div class="row"><button class="alt" id="spd" aria-pressed="false">Más lento</button><button class="alt" id="rep" aria-pressed="false">Repetir lección</button></div></div><div class="les" id="les"></div></section>
+<style>.op{display:grid;gap:8px;margin:14px 0}.op button{background:var(--soft);color:var(--ink);justify-content:flex-start;text-align:left;min-height:56px}.op .ok{background:var(--ok)}.op .no{background:var(--no)}#eq{font-size:26px;line-height:1.2;font-weight:700;margin:14px 0}</style>
+<section id="v-examen" hidden><h2>Examen</h2><div class="tabs" id="em"></div><p class="mut" id="ep"></p><p id="eq"></p><button id="ea" class="alt">Oír otra vez</button><div class="op" id="eo"></div><p id="er" role="status"></p><button id="en" hidden>Siguiente</button><h2>Por repasar</h2><p class="mut">Las que fallas quedan aquí hasta que las aciertes dos veces.</p><div id="fl"></div></section>
+<style>
+.ev{border-bottom:1px solid var(--line);padding:12px 0}.ev b{display:block;font-size:19px;line-height:1.25}.ev p{white-space:pre-line;overflow-wrap:anywhere}.ev time{color:var(--link);font-weight:600}#days{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px}#days button{flex:none;background:var(--soft);color:var(--ink)}#days [aria-pressed=true]{background:var(--blue);color:#fff}#dh{background:var(--soft);border-radius:12px;padding:16px;margin:8px 0}#dh h3{font-size:26px;line-height:1.15;margin:0 0 6px}#dh .alt{background:var(--bg)}.ev.now{background:var(--ok);border-radius:12px;padding:12px}.ev.past{opacity:.65}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600}
+</style>
+<section id="v-plan" hidden><h2>Plan del viaje</h2><div id="days"></div><div id="dh"></div><div id="evs"></div>
+<details><summary>Avisos de voz</summary><p>Con la app abierta en pantalla, te dice cada plan antes de que empiece. Con la app cerrada no puede hablar: ahí avisa tu calendario.</p><label>Minutos antes<input id="am" type="number" min="0" max="180" inputmode="numeric"></label><button id="av" class="alt" aria-pressed="false">Activar avisos</button><p id="as" role="status"></p></details>
+<details id="dc"><summary>Cargar el plan</summary><p>Elige el archivo del plan que te pasaron. Reemplaza el plan guardado y queda solo en este celular.</p><label>Archivo del plan<input type="file" id="pfile" accept=".json,application/json"></label><p id="pm" role="status"></p><p>También sirve un archivo .ics de tu calendario, sin audios grabados. Elige las fechas primero.</p><div class="two"><label>Desde<input type="date" id="cd" value="2026-12-29"></label><label>Hasta<input type="date" id="ch" value="2027-01-12"></label></div><label>Archivo .ics<input type="file" id="cf" accept=".ics,text/calendar"></label><p id="cm" role="status"></p></details>
+<details><summary>Agregar un plan a mano</summary><form id="fe"><label>Qué<input id="et" required></label><div class="two"><label>Día<input type="date" id="ed" required></label><label>Hora en Europa<input type="time" id="eh"></label></div><label>Lugar o dirección<input id="el"></label><label>Notas<textarea id="es" rows="3"></textarea></label><button>Guardar plan</button></form></details></section>
+<section id="v-familia" hidden><h2>Ficha familiar</h2><p>Se guarda solo en este celular. Complétala en cada uno.</p><form id="ff"></form><h2>Tarjeta para mostrar</h2><p>Si alguien se pierde, abre esta tarjeta y enséñasela a un adulto.</p><button id="card">Mostrar tarjeta</button>
+<h2>Mis frases</h2><div id="mine"></div><form id="fm"><label>En francés<input id="mf" required></label><label>Cómo suena<input id="ms"></label><label>En español<input id="me" required></label><button>Agregar frase</button></form>
+<h2>Pasar a otro celular</h2><p>Copia la ficha y tus frases, envíalas por mensaje y pégalas en el otro celular.</p><div class="row"><button id="exp" class="alt">Copiar datos</button></div><textarea id="imp" rows="3" aria-label="Pegar datos" placeholder="Pega aquí los datos"></textarea><div class="row"><button id="doimp" class="alt">Cargar datos</button></div><p id="im" role="status"></p>
+<p class="mut">Voz francesa: Piper con el corpus SIWIS (Universidad de Edimburgo), licencia CC BY 4.0. Es una voz sintética.</p></section>
+<style>
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.nums a{background:var(--red);flex-direction:column;padding:14px 8px;font-size:15px;text-align:center}.nums b{font-size:38px;line-height:1}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;padding:8px 4px calc(8px + env(safe-area-inset-bottom,0px));z-index:2}
+nav button{background:none;color:var(--ink);padding:8px 0;font-size:14px}nav [aria-pressed=true]{background:var(--soft)}nav button:last-child{background:var(--red);color:#fff}
+dialog{border:0;margin:0;width:100%;max-width:none;height:100%;max-height:none;background:var(--blue);color:#fff;padding:calc(20px + env(safe-area-inset-top,0px)) 20px 24px;overflow:auto}
+#big{font-size:clamp(30px,9vw,54px);line-height:1.15;font-weight:700;margin:5vh 0 14px;white-space:pre-line;overflow-wrap:break-word}#bs{font-size:20px}#be{font-size:18px}dialog button{background:#fff;color:#173f9c}#bm{min-height:3em}#bm mark{background:#ffd1d6;color:#5a0d16;border-radius:4px;padding:0 4px}
+</style>
+<section id="v-sos" hidden><h2>Emergencias en Francia</h2><div class="nums" id="nums"></div><p>El 112 también sirve en España.</p><h2>Qué decir</h2><div id="sosl"></div></section>
+</main><nav id="nav"></nav>
+<dialog id="dlg"><button id="x">Cerrar</button><p id="big" lang="fr"></p><p id="bs"></p><p id="be"></p><div class="row"><button id="bp">Oír</button><button id="bl">Oír lento</button></div><div class="row" id="recs"><button id="rec">Grabarme</button><button id="cmp" hidden>Comparar</button><button id="cor" hidden>Corregirme</button></div><p id="bm" role="status"></p></dialog>
+<script src="datos.js"></script><script src="audio.js"></script>
+<script>{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('pf-'+k))??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem('pf-'+k,JSON.stringify(v))}catch{}};
+let evs=get('plan',[]),P=null,tab='f',fam=get('fam',{}),mine=get('mias',[]),bad=get('fallas',{}),hide=false,reg=[];
+const fill=s=>String(s??'').replace('{apellido}',fam.apellido||'…'),key=s=>s.replace(/\s*(\{apellido\}|…)\s*/g,' ').trim(),norm=s=>s.toLowerCase().replace(/œ/g,'oe').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const all=[...Object.values(L).flatMap(v=>[...(v.f||[]),...(v.o||[])]),...SOS];
+/* Audio: un solo archivo con todas las voces; se corta por posición */
+const au=new Audio();let pack=null,urls={},ticket=0;
+const bytes=async f=>{const r=await fetch(f);if(!r.ok)throw 0;return r.arrayBuffer()};
+const voices=()=>pack??=bytes(AUD.f).catch(e=>{pack=null;throw e});
+const src=async t=>{const k=key(t),p=AUD.v[k];if(!p)return null;return urls[k]??=URL.createObjectURL(new Blob([(await voices()).slice(...p)],{type:'audio/mpeg'}))};
+const robot=(t,r)=>{try{const u=new SpeechSynthesisUtterance(key(t));u.lang='fr-FR';u.rate=r<1?.6:.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch{}};
+async function say(t,r=1,btn){const me=++ticket;pl.pause();document.querySelectorAll('.say.on').forEach(b=>b.classList.remove('on'));let u;try{u=await src(t)}catch{}if(me!==ticket)return;if(!u)return robot(t,r);
+ btn?.classList.add('on');au.src=u;au.preservesPitch=true;au.defaultPlaybackRate=au.playbackRate=r;const end=new Promise(ok=>{au.onended=au.onpause=()=>{btn?.classList.remove('on');ok()}});try{await au.play()}catch{btn?.classList.remove('on');return}return end}
+const pl=new Audio();
+/* Descarga completa para usar sin internet */
+const files=[AUD.f,...Object.values(AUD.l).map(l=>l.f)];
+async function offline(){const o=$('off');$('retry').hidden=true;if(!('serviceWorker'in navigator)||!('caches'in self)){o.textContent='Con internet. Instálala para usarla en el avión.';return}
+ try{await navigator.serviceWorker.register('sw.js')}catch{o.textContent='Vista de prueba: necesita internet.';return}
+ try{navigator.storage?.persist?.().catch(()=>{});const c=await caches.open('paris-audio');let n=0;
+  for(const f of files){if(!await c.match(f)){o.textContent=`Descargando audios: ${n} de ${files.length}. No cierres la app.`;const r=await fetch(f);if(!r.ok)throw 0;await c.put(f,r)}n++}
+  const keep=files.map(f=>new URL(f,location).href);for(const k of await c.keys())if(!keep.includes(k.url))await c.delete(k);
+  await navigator.serviceWorker.ready;o.textContent='Lista para usar sin internet'}catch{o.textContent='Faltan audios. Conéctate para terminar.';$('retry').hidden=false}}
+$('retry').onclick=offline;
+/* Frases */
+const ph=a=>{const n=reg.push(a)-1;return `<div class="ph"><button class="t" data-b="${n}"><b lang="fr">${E(fill(a[0]))}</b><i>${E(fill(a[1]))}</i><span>${E(fill(a[2]))}</span></button><button class="say" data-s="${n}" aria-label="Oír ${E(fill(a[0]))}">Oír</button></div>`};
+function draw(){reg=[];const q=norm($('q').value.trim()),v=L[P];
+ $('res').innerHTML=q?([...all,...mine].filter(a=>norm(a.join(' ')).includes(q)).map(ph).join('')||'<p>No hay frases con esa palabra. Puedes agregarla en Familia.</p>'):'';
+ $('home').hidden=!!q||!!v;$('place').hidden=!!q||!v;$('back').hidden=!v;$('where').textContent=v?v.n:'París en familia';
+ $('home').innerHTML=Object.entries(L).map(([k,m])=>`<button data-p="${k}">${E(m.n)}<small>${(m.f?.length||0)+(m.o?.length||0)} frases</small></button>`).join('');
+ if(v){if(!v[tab]?.length)tab=v.f?.length?'f':'o';$('nota').textContent=v.nota||'';
+  $('tabs').innerHTML=[['f','Digo'],['o',P==='letreros'?'Leo':'Me dicen'],['d','Conversar']].filter(([k])=>v[k]?.length).map(([k,n])=>`<button data-t="${k}" aria-pressed="${k===tab}">${n}</button>`).join('');
+  $('list').innerHTML=tab==='d'?`<div class="row"><button data-all="1">Oír todo</button><button class="alt" data-h="1">${hide?'Mostrar mis respuestas':'Ocultar mis respuestas'}</button></div>`+v.d.map(([w,...a])=>w==='t'&&hide?`<div class="d t"><p>${E(fill(a[2]))}</p><details><summary>Ver en francés</summary>${ph(a)}</details></div>`:`<div class="d ${w}">${ph(a)}</div>`).join(''):v[tab].map(ph).join('')}
+ $('sosl').innerHTML=SOS.map(ph).join('');$('mine').innerHTML=mine.map((m,i)=>ph(m)+`<button class="alt" data-dm="${i}">Borrar</button>`).join('')||'<p class="mut">Agrega las que inventen en el viaje. Suenan con la voz del celular.</p>';
+ $('fl').innerHTML=all.filter(a=>bad[a[0]]>0).map(ph).join('')||'<p>Nada pendiente.</p>'}
+/* Pantalla grande, grabación y corrección */
+let cur='',mr=null,mine_u=null,chunks=[],sr=null;
+const stopAll=()=>{ticket++;au.pause();try{sr?.abort()}catch{}if(mr?.state==='recording'){mr.onstop=()=>mr.stream.getTracks().forEach(t=>t.stop());mr.stop()}$('rec').textContent='Grabarme'};
+const show=(f,s,e,p=true)=>{stopAll();cur=f;$('big').textContent=fill(f);$('bs').textContent=fill(s);$('be').textContent=fill(e);$('bm').textContent='';$('cmp').hidden=true;$('recs').hidden=!p;$('dlg').showModal()};
+$('x').onclick=()=>$('dlg').close();$('dlg').onclose=stopAll;$('bp').onclick=()=>say(cur);$('bl').onclick=()=>say(cur,.65);
+$('rec').onclick=async()=>{if(mr?.state==='recording'){mr.stop();return}ticket++;au.pause();try{const st=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];mr=new MediaRecorder(st);mr.ondataavailable=e=>chunks.push(e.data);
+ mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());if(mine_u)URL.revokeObjectURL(mine_u);mine_u=URL.createObjectURL(new Blob(chunks,{type:mr.mimeType}));$('rec').textContent='Grabar otra vez';$('cmp').hidden=false;$('bm').textContent='Listo. Toca Comparar: oyes el original y luego tu voz.'};mr.start();$('rec').textContent='Terminar';$('bm').textContent='Grabando. Di la frase.'}
+ catch{$('bm').textContent='No hay acceso al micrófono aquí. Usa la app instalada y da el permiso.'}};
+$('cmp').onclick=async()=>{const me=ticket+1;$('bm').textContent='Original…';await say(cur);if(ticket!==me)return;$('bm').textContent='Tu voz…';au.src=mine_u;au.defaultPlaybackRate=au.playbackRate=1;au.onended=()=>$('bm').textContent='¿Se parecen? Si no, óyela lento y graba otra vez.';au.onpause=null;au.play().catch(()=>{})};
+const SR=self.SpeechRecognition||self.webkitSpeechRecognition;$('cor').hidden=!SR;
+const words=s=>norm(key(s)).replace(/[^a-z0-9]+/g,' ').trim().split(' ').filter(Boolean);
+$('cor').onclick=()=>{stopAll();if(!navigator.onLine){$('bm').textContent='Corregirme necesita internet. Sin conexión, usa Grabarme y Comparar.';return}
+ try{sr=new SR;sr.lang='fr-FR';sr.maxAlternatives=3;let got=false;const N={un:'1',deux:'2',trois:'3',quatre:'4',cinq:'5',six:'6',sept:'7',huit:'8',neuf:'9',dix:'10'},c=w=>N[w]||w;
+ sr.onresult=e=>{got=true;const w=words(cur),raw=cur.split(/\s+/);const best=[...e.results[0]].map(a=>{const h=words(a.transcript).map(c);return{t:a.transcript,n:w.filter(x=>h.includes(c(x))).length,h}}).sort((a,b)=>b.n-a.n)[0];
+  const p=raw.map(r=>{const x=words(r);return x.every(y=>best.h.includes(c(y)))?E(fill(r)):`<mark>${E(fill(r))}</mark>`}).join(' ');$('bm').innerHTML=best.n===w.length?'¡Bien! Se entendió todo.':`Entendí: «${E(best.t)}»<br>Repite lo marcado: ${p}`};
+ sr.onerror=e=>{got=true;if(e.error!=='aborted')$('bm').textContent=e.error==='no-speech'?'No oí nada. Inténtalo otra vez.':'Este celular no permite la corrección aquí. Usa Grabarme y Comparar.'};sr.onend=()=>{if(!got)$('bm').textContent='No alcancé a entender. Inténtalo otra vez.'};sr.start();$('bm').textContent='Te escucho. Di la frase.'}catch{$('bm').textContent='Este celular no permite la corrección aquí. Usa Grabarme y Comparar.'}};
+/* Lecciones */
+const LK=Object.keys(AUD.l);let lk=get('leccion',LK[0]),lurl={},rep=false,slow=false,ready='';if(!AUD.l[lk])lk=LK[0];
+const mm=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'),at=()=>{const t=AUD.l[lk].t;let i=0;while(i+1<t.length&&t[i+1][0]<=pl.currentTime+.05)i++;return i};
+let last=-1;function tick(){const l=AUD.l[lk],i=at(),r=l.t[i];if(last!==lk+i){last=lk+i;$('pf').textContent=fill(r[1]);$('ps').textContent=fill(r[2]);$('pe').textContent=fill(r[3])}$('pt').textContent=mm(pl.currentTime)+' de '+mm(l.s)+' · frase '+(i+1)+' de '+l.t.length;if(document.activeElement!==$('pr')||pl.paused)$('pr').value=pl.currentTime/l.s*1000;}
+const lesList=()=>{$('pn').textContent=AUD.l[lk].n;$('les').innerHTML=LK.map(k=>`<button data-l="${k}" aria-current="${k===lk}">${E(AUD.l[k].n)}<span>${Math.max(1,Math.round(AUD.l[k].s/60))} min</span></button>`).join('')};
+async function load(k,pos=0){lk=k;put('leccion',k);lesList();if(ready!==k){const f=AUD.l[k].f;for(const o in lurl)if(o!==k){URL.revokeObjectURL(lurl[o]);delete lurl[o]}lurl[k]??=URL.createObjectURL(new Blob([await bytes(f)],{type:'audio/mpeg'}));if(lk!==k)return false;pl.src=lurl[k];ready=k}pl.currentTime=pos;tick();return true}
+const go=async(k,pos)=>{ticket++;au.pause();try{if(!await load(k,pos))return;pl.preservesPitch=true;pl.defaultPlaybackRate=pl.playbackRate=slow?.8:1;await pl.play();if('mediaSession'in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:AUD.l[k].n,artist:'París en familia',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]});const h={play:()=>pl.play(),pause:()=>pl.pause(),previoustrack:()=>jump(-1),nexttrack:()=>jump(1)};for(const a in h)try{navigator.mediaSession.setActionHandler(a,h[a])}catch{}}}catch(e){if(e?.name!=='AbortError')$('pe').textContent='No pude abrir este audio. Conéctate para descargarlo.'}};
+const jump=d=>{const t=AUD.l[lk].t,i=Math.max(0,Math.min(t.length-1,at()+d));pl.currentTime=t[i][0]+.01;tick()};
+$('play').onclick=()=>pl.paused?go(lk,ready===lk?pl.currentTime:0):pl.pause();$('prev').onclick=()=>jump(-1);$('next').onclick=()=>jump(1);
+pl.onplay=()=>$('play').textContent='Pausar';pl.onpause=()=>$('play').textContent='Reproducir';pl.ontimeupdate=tick;
+pl.onended=()=>{if(rep)go(lk,0);else{const n=LK[LK.indexOf(lk)+1];if(n)go(n,0)}};
+$('pr').oninput=e=>{if(ready===lk){pl.currentTime=e.target.value/1000*AUD.l[lk].s;tick()}};
+$('spd').onclick=e=>{slow=!slow;pl.defaultPlaybackRate=pl.playbackRate=slow?.8:1;e.target.setAttribute('aria-pressed',slow)};$('rep').onclick=e=>{rep=!rep;e.target.setAttribute('aria-pressed',rep)};
+/* Examen */
+let mode='oir',Q=null,score=[0,0];const pool=all.filter((a,i)=>AUD.v[key(a[0])]&&!/[·]/.test(a[1])&&all.findIndex(b=>b[0]===a[0])===i),rnd=a=>a[Math.floor(Math.random()*a.length)];
+function ask(play){const b=pool.filter(a=>bad[a[0]]>0);let c;do c=b.length&&Math.random()<.4?rnd(b):rnd(pool);while(Q&&c===Q.c&&pool.length>1);const o=[c];while(o.length<4){const x=rnd(pool);if(!o.some(y=>y[2]===x[2]||y[0]===x[0]))o.push(x)}o.sort(()=>Math.random()-.5);Q={c,o,done:false};
+ $('em').innerHTML=[['oir','Oír y entender'],['decir','Cómo se dice']].map(([k,n])=>`<button data-m="${k}" aria-pressed="${k===mode}">${n}</button>`).join('');$('eq').textContent=mode==='oir'?'¿Qué te dijeron?':fill(c[2]);$('ea').hidden=mode!=='oir';$('ea').textContent=play?'Oír otra vez':'Oír la frase';$('er').textContent='';$('en').hidden=true;$('ep').textContent=score[1]?`${score[0]} de ${score[1]} correctas`:'';
+ $('eo').innerHTML=o.map((a,i)=>`<button data-o="${i}">${E(fill(mode==='oir'?a[2]:a[0]))}</button>`).join('');if(play&&mode==='oir')say(c[0])}
+function answer(i){if(Q.done)return;Q.done=true;const ok=Q.o[i]===Q.c,k=Q.c[0];score[1]++;if(ok){score[0]++;if(bad[k]>0)bad[k]--}else bad[k]=2;put('fallas',bad);[...$('eo').children].forEach((b,j)=>{if(Q.o[j]===Q.c)b.className='ok';else if(j===i)b.className='no'});
+ $('er').textContent=(ok?'¡Correcto! ':'Era: ')+fill(k)+' ('+fill(Q.c[1])+') = '+fill(Q.c[2]);$('en').hidden=false;$('ep').textContent=`${score[0]} de ${score[1]} correctas`;say(k);draw()}
+$('ea').onclick=()=>say(Q.c[0]);$('en').onclick=()=>ask(true);
+/* Plan */
+const PZ='Europe/Paris',_=0;
+const wall=(y,m,d,h,i,z)=>{const g=Date.UTC(y,m-1,d,h,i),off=t=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:z,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'}).formatToParts(t).map(x=>[x.type,x.value]));return Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute)-t};let t=g-off(g);return g-off(t)};
+const ZO=e=>e.z||PZ,BO='America/Bogota';
+const ymd=(t,z)=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:z,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(t).map(x=>[x.type,x.value]));return `${p.year}-${p.month}-${p.day}`};
+const hm=(t,z)=>new Intl.DateTimeFormat('es-CO',{timeZone:z,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(t);
+const full=e=>e.s.length===10,dayOf=e=>full(e)?e.s:ymd(new Date(e.s),ZO(e)),dn=(k,o)=>new Intl.DateTimeFormat('es-CO',{timeZone:'UTC',...o}).format(new Date(k+'T12:00Z'));
+/* Audios del plan: en este celular */
+const db=()=>new Promise((ok,no)=>{const q=indexedDB.open('paris-plan',1);q.onupgradeneeded=()=>q.result.createObjectStore('a');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
+const dget=async k=>{try{const d=await db();return await new Promise(ok=>{const q=d.transaction('a').objectStore('a').get(k);q.onsuccess=()=>{ok(q.result);d.close()};q.onerror=()=>ok(null)})}catch{return null}};
+const dputAll=async m=>{const d=await db();return new Promise((ok,no)=>{const t=d.transaction('a','readwrite'),o=t.objectStore('a');o.clear();for(const [k,v] of m)o.put(v,k);t.oncomplete=()=>{d.close();ok()};t.onerror=t.onabort=()=>no(t.error)})};
+let pu=null;const local=(t,me)=>new Promise(ok=>{try{const u=new SpeechSynthesisUtterance(t);u.lang='es-CO';u.onend=u.onerror=()=>ok();speechSynthesis.cancel();speechSynthesis.speak(u)}catch{ok()}});
+async function speak(k,txt,b){if(b?.dataset.on){ticket++;au.pause();speechSynthesis?.cancel();return}const me=++ticket;pl.pause();au.pause();const a=await dget(k);if(me!==ticket)return;const label=b?.textContent;if(b){b.dataset.on=1;b.textContent='Detener'}const done=()=>{if(b){delete b.dataset.on;b.textContent=label}};
+ if(!a){await local(txt);return done()}if(pu)URL.revokeObjectURL(pu);pu=URL.createObjectURL(new Blob([a],{type:'audio/mpeg'}));au.src=pu;au.defaultPlaybackRate=au.playbackRate=1;await new Promise(ok=>{au.onended=au.onpause=ok;au.play().catch(()=>ok('no'))});done()}
+const today=()=>ymd(Date.now(),PZ);let day=null;
+const guess=e=>{const t=norm(e.t+' '+e.l);return [[/vuelo|flight|aeropuerto|airport|aeroport|iberia|avianca|air france|vueling/,'aeropuerto'],[/hotel|airbnb|check.?in|hospedaje|apartamento/,'hotel'],[/mcdonald/,'rapida'],[/restaurant|cena|almuerzo|dinner|diner/,'restaurante'],[/cafe|desayuno|helado/,'cafe'],[/museo|musee|museum|louvre|eiffel|orsay|torre|entrada|disney|versalles|versailles/,'entradas'],[/tren|train|metro|gare|taxi|bus/,'transporte'],[/compras|tienda|shopping|lafayette/,'tienda']].find(([r])=>r.test(t))?.[1]};
+const daysOf=()=>{const t=new Set;for(const e of evs){t.add(dayOf(e));if(full(e)&&e.f)for(let d=e.s,n=0;d<e.f&&n<40;n++){t.add(d);d=new Date(Date.parse(d+'T12:00Z')+864e5).toISOString().slice(0,10)}}return [...t].sort()};
+const inDay=k=>evs.filter(e=>!full(e)&&dayOf(e)===k).sort((a,b)=>a.s.localeCompare(b.s)),allDay=k=>evs.filter(e=>full(e)&&(e.f?e.s<=k&&k<e.f:e.s===k));
+const resumen=k=>`Buenos días. Hoy es ${dn(k,{weekday:'long',day:'numeric',month:'long'})}. ${allDay(k).map(e=>e.t+'. ').join('')}${inDay(k).map(e=>`A las ${hm(new Date(e.s),ZO(e))}, ${e.t}. `).join('')}`;
+const evHtml=(e,cls='')=>{const g=guess(e),x=full(e)?null:new Date(e.s),i=evs.indexOf(e),z=ZO(e);return `<div class="ev ${cls}"><time>${x?hm(x,z)+(z===BO?' en Bogotá':`${e.f?' a '+hm(new Date(e.f),z):''} (${hm(x,BO)} en Colombia)`):'Todo el día'}</time><b>${E(e.t)}</b>${e.l?`<p>${E(e.l)}</p>`:''}${e.d?`<details><summary>Detalles</summary><p>${E(e.d)}</p></details>`:''}<div class="row"><button class="alt" data-ev="${i}">Oír</button>${e.l?`<a class="btn alt" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.l)}">Mapa</a>`:''}${g&&!/madrid|toledo|bogot/.test(norm(e.t+e.l))?`<button class="alt" data-gp="${g}">Frases</button>`:''}<button class="alt" data-de="${i}">Borrar</button></div></div>`};
+function plan(){const D=daysOf();$('dh').hidden=$('days').hidden=!D.length;if(!D.length){$('evs').innerHTML='<p>Aún no hay plan en este celular. Ábrelo en «Cargar el plan».</p>';$('dc').open=true;return}
+ if(!D.includes(day))day=D.find(k=>k>=today())||D.at(-1);$('days').innerHTML=D.map(k=>`<button data-day="${k}" aria-pressed="${k===day}">${k===today()?'Hoy':E(dn(k,{weekday:'short',day:'numeric',month:'short'}))}</button>`).join('');$('days').querySelector('[aria-pressed=true]').scrollIntoView({block:'nearest',inline:'center'});
+ const n=Date.now(),L1=inDay(day),nx=L1.find(e=>Date.parse(e.f||e.s)>n);$('dh').innerHTML=`<h3>${E(dn(day,{weekday:'long',day:'numeric',month:'long'}))}</h3><p>${L1.length} ${L1.length===1?'plan':'planes'}${day===today()&&nx?'. Sigue: '+E(nx.t):''}</p><button id="hear">Escuchar mi día</button>`;
+ $('evs').innerHTML=allDay(day).map(e=>evHtml(e)).join('')+L1.map(e=>evHtml(e,Date.parse(e.f||e.s)<n?'past':day===today()&&e===nx?'now':'')).join('')}
+$('pfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('pm').textContent='Cargando…';try{const j=JSON.parse(await f.text());if(j.tipo!=='plan'||!Array.isArray(j.evs))throw 0;const m=[],bin=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0)).buffer;for(const t in j.audio||{})for(const k in j.audio[t])m.push([t+':'+k,bin(j.audio[t][k])]);await dputAll(m);evs=j.evs.filter(x=>typeof x.s==='string'&&x.t);put('plan',evs);navigator.storage?.persist?.().catch(()=>{});day=null;plan();$('dc').open=false;$('pm').textContent=evs.length+' planes cargados, con audio.';scrollTo(0,0)}catch{$('pm').textContent='No pude cargar ese archivo. Revisa que sea el del plan y que haya espacio.'}e.target.value=''};
+/* Avisos mientras la app está abierta */
+let on=false,lock=null,said=new Set(get('avisados',[]));$('am').value=get('antes',30);$('am').oninput=()=>put('antes',+$('am').value||0);
+const wake=async()=>{try{lock=await navigator.wakeLock?.request('screen')}catch{}};
+$('av').onclick=async()=>{on=!on;$('av').setAttribute('aria-pressed',on);$('av').textContent=on?'Desactivar avisos':'Activar avisos';if(on){await wake();$('as').textContent='Activos. La pantalla queda encendida; deja la app abierta.';local('Avisos activados')}else{lock?.release?.();$('as').textContent=''}};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(on)wake();plan()}});
+let busy=false;async function check(){if(!on||busy||!au.paused)return;const n=Date.now(),w=(+$('am').value||0)*6e4;for(const e of evs){if(full(e))continue;const t=Date.parse(e.s),k=(e.id||e.t)+e.s;if(said.has(k)||n<t-w||n>=t+6e4)continue;said.add(k);put('avisados',[...said]);busy=true;$('as').textContent='Aviso: '+e.t;await speak('av:'+e.id,`Aviso. A las ${hm(new Date(e.s),ZO(e))}, ${e.t}`);busy=false}}
+setInterval(check,15000);
+const un=s=>s.replace(/\\n/gi,'\n').replace(/\\([,;\\])/g,'$1'),plain=s=>{const d=new DOMParser().parseFromString(s.replace(/<br\s*\/?>|<\/p>|<\/li>/gi,'\n'),'text/html');return d.body.textContent.trim()};
+function ics(txt){const out=[];let rec=0;for(const b of txt.replace(/\r?\n[ \t]/g,'').split('BEGIN:VEVENT').slice(1)){const body=b.split('END:VEVENT')[0].split('BEGIN:VALARM')[0],f=n=>{const m=body.match(new RegExp('^'+n+'((?:;[^:\\r\\n]*)?):(.*)$','m'));return m?[m[1],m[2].trim()]:null};const ds=f('DTSTART');if(!ds||f('STATUS')?.[1]==='CANCELLED')continue;const m=ds[1].match(/^(\d{4})(\d\d)(\d\d)(?:T(\d\d)(\d\d)\d\d(Z)?)?/);if(!m)continue;if(f('RRULE'))rec++;let s;if(!m[4])s=`${m[1]}-${m[2]}-${m[3]}`;else{const n=m.slice(1,6).map(Number),z=m[6]?'UTC':ds[0].match(/TZID="?([^;":]+)/)?.[1]||PZ;let t;try{t=wall(...n,z)}catch{t=wall(...n,PZ)}s=new Date(t).toISOString()}
+ const en=f('DTEND')?.[1].match(/^(\d{4})(\d\d)(\d\d)$/);out.push({s,...(en&&s.length===10?{f:`${en[1]}-${en[2]}-${en[3]}`}:{}),t:un(f('SUMMARY')?.[1]||'Sin título'),l:un(f('LOCATION')?.[1]||''),d:plain(un(f('DESCRIPTION')?.[1]||''))})}return{out,rec}}
+$('cf').onchange=async e=>{const f=e.target.files[0],a=$('cd').value,z=$('ch').value;if(!f)return;if(!a||!z||a>z){$('cm').textContent='Primero pon las fechas del viaje y vuelve a elegir el archivo.';e.target.value='';return}try{const {out,rec}=ics(await f.text());const n=out.filter(x=>dayOf(x)>=a&&dayOf(x)<=z&&!evs.some(y=>y.s===x.s&&y.t===x.t));evs.push(...n);put('plan',evs);plan();$('cm').textContent=n.length+' planes agregados.'+(rec?' Los eventos que se repiten solo entran en su primera fecha.':'')}catch{$('cm').textContent='No pude leer ese archivo.'}e.target.value=''};
+$('fe').onsubmit=e=>{e.preventDefault();const d=$('ed').value,h=$('eh').value;evs.push({s:h?new Date(wall(...d.split('-').map(Number),...h.split(':').map(Number),PZ)).toISOString():d,t:$('et').value,l:$('el').value,d:$('es').value});put('plan',evs);plan();e.target.reset()};
+/* Vistas y eventos */
+const V={frases:'Frases',audio:'Audio',examen:'Examen',plan:'Plan',familia:'Familia',sos:'SOS'};
+const view=k=>{for(const v in V)$('v-'+v).hidden=v!==k;document.querySelector('header').hidden=k!=='frases';$('nav').innerHTML=Object.entries(V).map(([i,n])=>`<button data-v="${i}" aria-pressed="${i===k}">${n}</button>`).join('');if(k==='examen'&&!Q)ask(false);if(k==='plan')plan();scrollTo(0,0)};
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.s)say(reg[d.s][0],1,b);else if(d.b)show(...reg[d.b]);else if(d.p){P=d.p;tab='f';hide=false;draw();scrollTo(0,0)}else if(d.t){tab=d.t;draw()}else if(d.h){hide=!hide;draw()}else if(d.v)view(d.v);else if(d.l)go(d.l,0);else if(d.o)answer(+d.o);else if(d.m){mode=d.m;ask(true)}
+ else if(d.all){const bs=[...$('list').querySelectorAll('.say')];for(const x of bs){if(!x.isConnected)return;const me=ticket+1;x.closest('.d').scrollIntoView({block:'nearest'});await say(reg[x.dataset.s][0],1,x);if(ticket!==me)return;await new Promise(r=>setTimeout(r,500));if(ticket!==me)return}}
+ else if(d.day){day=d.day;plan()}else if(b.id==='hear')speak('dia:'+day,resumen(day),b);else if(d.ev){const v=evs[d.ev];speak('ev:'+v.id,v.t+'. '+(v.d||''),b)}else if(d.gp){P=d.gp;tab='f';view('frases');draw()}else if(d.de){evs.splice(d.de,1);put('plan',evs);plan()}else if(d.dm){mine.splice(d.dm,1);put('mias',mine);draw()}});
+$('back').onclick=()=>{P=null;draw();scrollTo(0,0)};$('q').oninput=draw;
+const F=[['nombre','Nombre de quien lleva este celular'],['apellido','Apellido de la reserva'],['tel','Celular de contacto, con indicativo'],['hotel','Nombre y dirección del hotel'],['alergias','Alergias o medicamentos, en francés'],['consulado','Teléfono del consulado'],['seguro','Seguro de viaje: póliza y teléfono']];
+const famUI=()=>$('ff').innerHTML=F.map(([k,n])=>`<label>${n}<input id="f-${k}" data-f="${k}" value="${E(fam[k])}"></label>`).join('');famUI();
+$('ff').onsubmit=e=>e.preventDefault();$('ff').oninput=e=>{fam[e.target.dataset.f]=e.target.value;put('fam',fam);draw()};
+$('card').onclick=()=>{show(['Bonjour, je suis perdu(e).',fam.nombre&&'Je m’appelle '+fam.nombre+'.','Je parle espagnol.',fam.tel&&'Appelez ma famille : '+fam.tel,fam.hotel&&'Mon hôtel : '+fam.hotel,fam.alergias&&'Santé : '+fam.alergias].filter(Boolean).join('\n'),'','Hola, estoy perdido(a). Hablo español. Llame a mi familia.',false)};
+$('fm').onsubmit=e=>{e.preventDefault();mine.push([$('mf').value,$('ms').value,$('me').value]);put('mias',mine);e.target.reset();draw()};
+$('exp').onclick=async()=>{const t=JSON.stringify({fam,mine});try{await navigator.clipboard.writeText(t);$('im').textContent='Copiado. Tiene los datos de la ficha: envíalo solo a tu familia.'}catch{$('imp').value=t;$('imp').select();$('im').textContent='Copia el texto del cuadro.'}};
+$('doimp').onclick=()=>{try{const j=JSON.parse($('imp').value);if(!Array.isArray(j.mine)||!j.fam)throw 0;mine=j.mine.filter(Array.isArray);fam={...j.fam};put('mias',mine);put('fam',fam);famUI();draw();$('imp').value='';$('im').textContent='Datos cargados. Cambia el nombre si es otro celular.'}catch{$('im').textContent='Ese texto no sirve. Cópialo completo.'}};
+if(evs.length&&location.hash==='#hoy')setTimeout(()=>view('plan'));$('nums').innerHTML=[['112','Toda Europa'],['15','Médica (SAMU)'],['17','Policía'],['18','Bomberos']].map(([n,t])=>`<a class="btn" href="tel:${n}"><b>${n}</b>${t}</a>`).join('');
+view(evs.length&&daysOf().includes(today())?'plan':'frases');draw();plan();lesList();{const r=AUD.l[lk].t[0];$('pf').textContent=fill(r[1]);$('ps').textContent=fill(r[2]);$('pe').textContent=fill(r[3]);$('pt').textContent=mm(AUD.l[lk].s)}offline();
+}</script></body></html>
